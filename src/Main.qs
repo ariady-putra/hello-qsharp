@@ -1,0 +1,39 @@
+import Std.Convert.ResultArrayAsInt;
+
+@EntryPoint()
+operation GenerateRandomBits() : Int {
+    let min = 25;
+    let max = 50;
+    let bound = max - min;
+
+    let nBits = CalcBits(bound, 0);
+
+    mutable result = -1;
+    while (result < 0 or result > bound) {
+        mutable bits = [];
+        for idxBit in 1..nBits {
+            set bits += [GenerateRandomBit()];
+        }
+
+        result = ResultArrayAsInt(bits);
+    }
+
+    return min + result;
+}
+
+operation GenerateRandomBit() : Result {
+    use q = Qubit(); // Allocate a qubit
+
+    H(q); // Put the qubit into a superposition state - Set the qubit into superposition of 0 and 1 using the Hadamard
+
+    let bit = M(q); // Measure the qubit
+
+    Reset(q); // Reset the qubit - In Q#, a qubit must be in the |0> state before you can release the qubit
+
+    return bit;
+}
+
+operation CalcBits(n : Int, b : Int) : Int {
+    if (2^b > n) { return b; }
+    return CalcBits(n, b + 1);
+}
