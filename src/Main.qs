@@ -1,7 +1,7 @@
 import Std.Convert.ResultArrayAsInt;
 
 @EntryPoint()
-operation GenerateRandomBits() : Int {
+operation GenerateRandomNumber() : Int {
     let min = 25;
     let max = 50;
     let bound = max - min;
@@ -24,7 +24,7 @@ operation GenerateRandomBits() : Int {
 operation GenerateRandomBit() : Result {
     use q = Qubit(); // Allocate a qubit
 
-    H(q); // Put the qubit into a superposition state - Set the qubit into superposition of 0 and 1 using the Hadamard
+    H(q); // Put the qubit into a superposition state - Set the qubit into superposition of 0 and 1 using the Hadamard transformation function
 
     let bit = M(q); // Measure the qubit
 
