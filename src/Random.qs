@@ -12,7 +12,7 @@ operation GenerateRandomNumber() : Int {
     while (result < 0 or result > bound) {
         mutable bits = [];
         for idxBit in 1..nBits {
-            set bits += [GenerateRandomBit()];
+            bits += [GenerateRandomBit()];
         }
 
         result = ResultArrayAsInt(bits);
