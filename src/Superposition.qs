@@ -111,7 +111,7 @@ operation GenerateRandomBit() : Result {
 }
 
 function Dump(msg : String) : Unit {
-    Message(msg + ":");
+    Message($"{msg}:");
     DumpMachine();
     Message("");
 }
