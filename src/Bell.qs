@@ -5,7 +5,7 @@ operation CreateBellState() : (Result, Result) {
     // Entanglement with Hadamard and CNOT operations
     use qz = Qubit[2];
     let q1 = qz[0]; // is the control qubit
-    let q2 = qz[1]; // will be entangled qubit
+    let q2 = qz[1]; // will become the entangled qubit
 
     H(q1); // Put only the control qubit into an equal superposition state. To do so, apply an H operation to only the control qubit
     CNOT(q1, q2); // Apply a CNOT operation to the qubit pair
