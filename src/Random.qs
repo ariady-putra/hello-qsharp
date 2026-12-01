@@ -34,6 +34,7 @@ operation GenerateRandomBit() : Result {
 }
 
 operation CalcBits(n : Int, b : Int) : Int {
-    if (2^b > n) { return b; }
+    // if (2^b > n) { return b; }
+    if (1 <<< b > n) { return b; } // 1 <<< b == 2^b
     return CalcBits(n, b + 1);
 }
