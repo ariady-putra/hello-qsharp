@@ -7,6 +7,7 @@ operation GenerateRandomNumber() : Int {
     let bound = max - min;
 
     let nBits = CalcBits(bound, 0);
+    // use qz = Qubit[nBits];
 
     mutable result = -1;
     while (result < 0 or result > bound) {
@@ -15,8 +16,13 @@ operation GenerateRandomNumber() : Int {
             bits += [GenerateRandomBit()];
         }
 
+        // ApplyQFT(qz); // convenient, but less efficient than GenerateRandomBit loop
+        // let bits = MeasureEachZ(qz);
+
         result = ResultArrayAsInt(bits);
     }
+
+    // ResetAll(qz);
 
     return min + result;
 }
